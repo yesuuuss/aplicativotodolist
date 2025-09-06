@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vue To-Do List</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 font-sans">
+
+    <div id="app" class="max-w-lg mx-auto mt-10 p-6 bg-white rounded-lg shadow-xl">
+        <h1 class="text-3xl font-semibold text-center text-gray-800 mb-6">ToDo List <span class="text-green-600"></span></h1>
+
+    
+        <div class="flex items-center mb-4">
+            <input 
+                v-model="newTask" 
+                @keyup.enter="addTask" 
+                placeholder="Add your task"
+                class="w-full p-3 border-2 border-gray-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-blue-500 placeholder-gray-500"
+            />
+            <button 
+                @click="addTask" 
+                class="p-3 bg-green-500 text-white rounded-r-lg hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-green-500"
+            >
+                <span class="text-2xl">+</span>
+            </button>
+        </div>
+
+  
+        <p v-if="message" class="text-green-500 text-center mb-4">{{ message }}</p>
+
+    
+        <div class="mb-6 text-center">
+            <p class="text-lg text-gray-700 font-medium">Tareas completadas: {{ taskCount.completed }}</p>
+            <p class="text-lg text-gray-700 font-medium">Tareas pendientes: {{ taskCount.pending }}</p>
+        </div>
+
+     
+        <ul class="space-y-4">
+           <li v-for="(task, index) in tasks" :key="index" class="flex items-center justify-between p-4 bg-gray-100 rounded-lg shadow-sm hover:bg-gray-200 transition duration-300 ease-in-out">
+    <div class="flex items-center">
+        <input 
+            type="checkbox" 
+            v-model="task.completed" 
+            @change="toggleTaskCompletion(task)" 
+            class="w-5 h-5 rounded-full border-gray-300 focus:ring-2 focus:ring-blue-500"
+        />
+        <span :class="{ 'line-through text-gray-500': task.completed }" class="ml-4 text-lg text-gray-700">{{ task.text }}</span>
+    </div>
+    <div class="flex space-x-2">
+      
+        <button 
+            @click="removeTask(index)" 
+            class="text-red-500 hover:text-red-700"
+        >
+            Eliminar
+        </button>
+     
+        <button 
+            @click="editTask(task, index)" 
+            class="text-blue-500 hover:text-blue-700"
+        >
+            Editar
+        </button>
+    </div>
+</li>
+
+        </ul>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.6.14/dist/vue.js"></script>
+    <script src="app.js"></script>
+
+</body>
+</html>
